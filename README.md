@@ -108,9 +108,9 @@ Additional technical documentation is available here:
 
 ## Authors
 
-This project was developed by:
+This project was developed in 2022 by:
 
-- [Ana Pardal](https://github.com/Anna-236)
+- [Ana Pardal](https://github.com/anna-pardal)
 - [Francisco Malva](https://github.com/francisco-malva)
 
 

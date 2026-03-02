@@ -1,14 +1,14 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 import "./Cell.css";
 
 export function Cell({
-  id,
-  enabled,
-  boardState,
-  onCellClick,
-  addCellRef,
-  removeCellRef,
+  id,                       // ID
+  enabled,                  // Whether the cell is clickable
+  boardState,               // 0 for empty, 1 for player 1, 2 for player 2
+  onCellClick,              // Callback for when the cell is clicked
+  addCellRef,               // Function to add the cell's ref to the parent component
+  removeCellRef,            // Function to remove the cell's ref from the parent component
 }) {
   const cellRef = useRef();
 

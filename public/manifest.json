@@ -1,6 +1,6 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Ultimate Tic Tac Toe",
+  "name": "Ultimate Tic Tac Toe Game",
   "icons": [
     {
       "src": "favicon.ico",

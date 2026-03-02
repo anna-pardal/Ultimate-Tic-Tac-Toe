@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from "react";
-
+import { useState, useEffect } from "react";
 import "./Timer.css";
 
-export function Timer({initialTime, currentPlayer, onTimerDone }) {
+export function Timer({
+  initialTime, currentPlayer, onTimerDone
+}) {
   const [state, setState] = useState([initialTime, initialTime]);
 
   const playerId = currentPlayer - 1;

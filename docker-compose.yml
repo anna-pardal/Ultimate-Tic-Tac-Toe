@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    container_name: ultimate-tic-tac-toe
+
+  # Development service with hot reload
+  app-dev:
+    build: .
+    container_name: ultimate-tic-tac-toe-dev
+    ports:
+      - "3001:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+    command: npm start
+    profiles:
+      - dev

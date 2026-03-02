@@ -1,5 +1,3 @@
-
-
 export const GameWinner = {
     NONE: 0,
     P1: 1,

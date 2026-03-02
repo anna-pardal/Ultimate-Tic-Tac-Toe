@@ -4,9 +4,8 @@ export function SubBoard(props) {
   const components = [];
 
   for (let i = 0; i < 9; i++) {
-
     let cellId = props.boardId * 9 + i;
-      
+
     components.push(
       <Cell
         key={cellId}
@@ -23,5 +22,9 @@ export function SubBoard(props) {
 
   const gridPlacements = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-  return <div className="grid-base sub-grid" style={{gridArea: gridPlacements[props.boardId]}}>{components}</div>;
+  return (
+    <div className="grid-base sub-grid" style={{gridArea: gridPlacements[props.boardId]}}>
+      {components}
+    </div>
+  );
 }

@@ -1,0 +1,37 @@
+.cell-base {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+  border: none;
+  aspect-ratio: 1;
+  transition: background-color 0.5s;
+}
+
+.cell-normal {
+  opacity: 0.5;
+  transition: opacity 0.5s;
+  background-color: lightslategray;
+}
+
+.cell-normal:hover {
+  transition: opacity 0.5s;
+  opacity: 1;
+}
+
+.cell-p1 {
+  transition: opacity 0.5s;
+  opacity: 1;
+  background-color: lightcoral;
+}
+
+.cell-p2 {
+  transition: opacity 0.5s;
+  opacity: 1;
+  background-color: lightblue;
+}
+
+.cell-normal:disabled {
+  transition: opacity 0.5s;
+  opacity: 1;
+  background-color: darkgray;
+}

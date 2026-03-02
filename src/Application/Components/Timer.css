@@ -1,0 +1,17 @@
+.game-timer {
+  grid-area: C;
+}
+
+.timer {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  font-size: larger;
+  font-weight: 600;
+  margin: 35px;
+}
+
+.timer-paragraph {
+  margin: 0;
+  margin-top: 10px;
+}

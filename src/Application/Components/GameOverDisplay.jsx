@@ -1,5 +1,5 @@
-import { AppState } from "../State/AppState";
 import { GameWinner } from "../State/GameWinner";
+import { AppState } from "../State/AppState";
 
 import "./GameOverDisplay.css";
 

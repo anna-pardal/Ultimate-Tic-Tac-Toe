@@ -1,8 +1,11 @@
 import "./InputMenu.css";
 
-import React from "react";
-
-export function NameInput({ id, name, setName, cpu, setIsCpu }) {
+export function NameInput({ 
+  id, 
+  name, setName, 
+  cpu, setIsCpu 
+}) {
+  
   const getPlayerInputName = () => {
     return `p${id + 1}Name`;
   };
@@ -10,7 +13,6 @@ export function NameInput({ id, name, setName, cpu, setIsCpu }) {
   const getPlayerCheckName = () => {
     return `p${id + 1}IsCpu`;
   };
-
 
   return (
     <div className="name-entry" style={{ gridArea: `B${id + 1}` }}>

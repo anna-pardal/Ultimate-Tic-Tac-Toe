@@ -6,10 +6,11 @@ import { NameMenu } from "./Components/NameEntry/NameMenu";
 import { GameOverDisplay } from "./Components/GameOverDisplay";
 
 function App() {
+
+  // Creates the app state and a function to update it
   const [state, setState] = useState(AppState.NAME_ENTRY);
   const [winner, setWinner] = useState(GameWinner.NONE);
 
-  //Array
   const [playerSettings, setPlayerSettings] = useState([
     ["", false],
     ["", false],

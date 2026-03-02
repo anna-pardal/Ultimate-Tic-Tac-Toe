@@ -1,27 +1,74 @@
 import { GameWinner } from "./GameWinner";
 
+// Creates the initial game state
 export function createGameState() {
   let state = {};
 
   state.turnId = 0;
 
   state.currentPlayer = 1;
-
   state.currentSubBoard = Math.floor(Math.random() * 9);
   state.prevSubBoard = null;
 
-  state.winner = GameWinner.NONE;
-
-  state.board = new Array(9 * 9);
-  state.boardProgress = new Array(9);
+  state.board = new Array(9 * 9);         // Game Board
+  state.boardProgress = new Array(9);     // Progress of each sub-board
 
   state.wonSubBoards = [0, 0];
 
   state.board.fill(GameWinner.NONE);
   state.boardProgress.fill(GameWinner.NONE);
 
+  state.winner = GameWinner.NONE;
+
   return state;
 }
+
+export function advanceGameState(oldState, cellId) {
+  const boardIdx = Math.floor(cellId / 9);
+  const cellIdx = cellId % 9;
+
+  if (
+    oldState.board[cellId] !== GameWinner.NONE ||
+    oldState.boardProgress[boardIdx] !== GameWinner.NONE
+  ){
+    return null;
+  }
+
+  let newState = copyGameState(oldState);
+
+  newState.board[cellId] = newState.currentPlayer;
+
+  for (let i = 0; i < 9; i++) {
+    newState.boardProgress[i] = getBoardWinner(
+      getSubBoard(newState, i)
+    );
+  }
+
+  newState.wonSubBoards = [
+    newState.boardProgress.filter((w) => w === GameWinner.P1).length,
+    newState.boardProgress.filter((w) => w === GameWinner.P2).length,
+  ];
+
+  let supposedWinner = getBoardWinner(newState.boardProgress);
+
+  if (supposedWinner === GameWinner.DRAW) {
+    if (newState.wonSubBoards[0] > newState.wonSubBoards[1]) {
+      supposedWinner = GameWinner.P1;
+    } else if (newState.wonSubBoards[1] > newState.wonSubBoards[0]) {
+      supposedWinner = GameWinner.P2;
+    }
+  }
+
+  newState.winner = supposedWinner;
+
+  newState.turnId = oldState.turnId + 1;
+  newState.currentPlayer = getOppositePlayer(oldState.currentPlayer);
+  newState.currentSubBoard =
+    newState.boardProgress[cellIdx] === GameWinner.NONE ? cellIdx : -1;
+
+  return newState;
+}
+
 
 function copyGameState(oldState) {
   let copiedState = { ...oldState };
@@ -76,53 +123,6 @@ function isBoardFull(board) {
 
 function getSubBoard(gameState, subBoardIdx){
   return gameState.board.slice(subBoardIdx * 9, subBoardIdx * 9 + 9);
-}
-
-//Lógica do jogo
-export function advanceGameState(oldState, cellId) {
-  const boardIdx = Math.floor(cellId / 9);
-  const cellIdx = cellId % 9;
-
-  if (
-    oldState.board[cellId] !== GameWinner.NONE ||
-    oldState.boardProgress[boardIdx] !== GameWinner.NONE
-  ) {
-    return null;
-  }
-
-  let newState = copyGameState(oldState);
-
-  newState.board[cellId] = newState.currentPlayer;
-
-  for (let i = 0; i < 9; i++) {
-    newState.boardProgress[i] = getBoardWinner(
-      getSubBoard(newState, i)
-    );
-  }
-
-  newState.wonSubBoards = [
-    newState.boardProgress.filter((w) => w === GameWinner.P1).length,
-    newState.boardProgress.filter((w) => w === GameWinner.P2).length,
-  ];
-
-  let supposedWinner = getBoardWinner(newState.boardProgress);
-
-  if (supposedWinner === GameWinner.DRAW) {
-    if (newState.wonSubBoards[0] > newState.wonSubBoards[1]) {
-      supposedWinner = GameWinner.P1;
-    } else if (newState.wonSubBoards[1] > newState.wonSubBoards[0]) {
-      supposedWinner = GameWinner.P2;
-    }
-  }
-
-  newState.winner = supposedWinner;
-
-  newState.turnId = oldState.turnId + 1;
-  newState.currentPlayer = getOppositePlayer(oldState.currentPlayer);
-  newState.currentSubBoard =
-    newState.boardProgress[cellIdx] === GameWinner.NONE ? cellIdx : -1;
-
-  return newState;
 }
 
 
